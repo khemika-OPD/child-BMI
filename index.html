@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pediatric BMI Calculator - OPD Takhli</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; background-color: #f0fdfa; color: #1e293b; display: flex; justify-content: center; padding: 15px; min-height: 100vh; }
+        .container { background: white; max-width: 450px; width: 100%; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 25px rgba(13, 148, 136, 0.12); border: 1px solid #ccfbf1; display: flex; flex-direction: column; }
+        .header { background: linear-gradient(135deg, #0ea5e9 0%, #0d9488 100%); color: white; padding: 22px 15px; text-align: center; position: relative; }
+        .header h1 { font-size: 18px; font-weight: bold; margin-bottom: 4px; }
+        .header p { opacity: 0.95; font-size: 12px; color: #ccfbf1; }
+        .hub-btn { position: absolute; top: 15px; left: 15px; background: rgba(255, 255, 255, 0.2); color: white; text-decoration: none; font-size: 11px; padding: 5px 10px; border-radius: 6px; font-weight: bold; border: 1px solid rgba(255, 255, 255, 0.3); }
+        .content { padding: 20px; flex-grow: 1; }
+        .section-title { font-size: 15px; font-weight: bold; color: #115e59; margin-bottom: 15px; text-align: center; }
+        .gender-container { display: flex; gap: 10px; margin-bottom: 16px; }
+        .gender-btn { flex: 1; padding: 12px; border: 2px solid #e2e8f0; border-radius: 12px; background: white; cursor: pointer; font-weight: bold; font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 6px; color: #4b5563; }
+        .gender-btn.active-boy { border-color: #0ea5e9; background: #f0f9ff; color: #0369a1; }
+        .gender-btn.active-girl { border-color: #ec4899; background: #fdf2f8; color: #9d174d; }
+        .form-group { margin-bottom: 14px; }
+        .form-group label { display: block; font-size: 13px; font-weight: bold; color: #374151; margin-bottom: 6px; }
+        .form-control { width: 100%; padding: 12px; border: 2px solid #ccfbf1; border-radius: 8px; font-size: 15px; font-weight: bold; outline: none; background: #fdfdfd; }
+        .form-control:focus { border-color: #0d9488; background: #f0fdfa; }
+        .submit-btn { width: 100%; padding: 14px; background: #0d9488; color: white; border: none; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+        .result-card { background: #f0fdfa; border: 2px solid #99f6e4; border-radius: 14px; padding: 20px; margin-top: 20px; display: none; }
+        .result-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed #99f6e4; }
+        .result-row:last-child { border-bottom: none; }
+        .advise-box { background: #ffffff; border: 1.5px solid #99f6e4; border-radius: 10px; padding: 12px; margin-top: 12px; font-size: 13px; line-height: 1.5; }
+        .btn-reset { width: 100%; padding: 12px; background: #64748b; color: white; border: none; border-radius: 8px; margin-top: 15px; cursor: pointer; font-size: 14px; font-weight: bold; }
+        .qr-section { text-align: center; padding: 15px 10px 5px 10px; border-top: 1px dashed #99f6e4; margin-top: 20px; display: none; }
+        .btn-qr { background: #e6fcf5; color: #115e59; padding: 10px 18px; border-radius: 20px; font-size: 14px; border: 1px solid #99f6e4; width: 100%; font-weight: bold; }
+        #qrcode { display: flex; justify-content: center; margin-top: 15px; padding: 10px; background: #ffffff; border-radius: 10px; }
+        footer { background: #1e293b; color: #cbd5e1; text-align: center; padding: 12px; font-size: 11px; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <a href="https://khemika-opd.github.io/OPD-Takhli-Digital-Toolkit/" class="hub-btn">⬅️ ถอยกลับ</a>
+        <h1>Pediatric BMI Calculator</h1>
+        <p>ระบบประเมินดัชนีมวลกายเด็กและวัยรุ่น (อายุ 2 - 15 ปี)</p>
+    </div>
+
+    <div class="content">
+        <div class="section-title">กรอกสัดส่วนเพื่อคำนวณ BMI-for-Age</div>
+        
+        <label class="form-group label">1. เพศของเด็ก</label>
+        <div class="gender-container">
+            <button type="button" id="btn-boy" class="gender-btn active-boy" onclick="selectGender('male')"> Boy เพศชาย</button>
+            <button type="button" id="btn-girl" class="gender-btn" onclick="selectGender('female')"> Girl เพศหญิง</button>
+        </div>
+
+        <div class="form-group">
+            <label>2. อายุปัจจุบันของเด็ก (ปี)</label>
+            <input type="number" id="input-age" class="form-control" placeholder="ระบุอายุ 2 - 15 ปี" min="2" max="15">
+        </div>
+
+        <div class="form-group">
+            <label>3. น้ำหนักตัวจริง (กิโลกรัม)</label>
+            <input type="number" id="input-weight" class="form-control" placeholder="เช่น 24.5" step="0.1">
+        </div>
+
+        <div class="form-group">
+            <label>4. ส่วนสูงจริง (เซนติเมตร)</label>
+            <input type="number" id="input-height" class="form-control" placeholder="เช่น 120" step="0.1">
+        </div>
+
+        <button class="submit-btn" onclick="calculateChildBMI()">🧬 ประมวลผลดัชนีมวลกาย</button>
+
+        <div id="result-card" class="result-card">
+            <div class="result-row"><span class="result-label">ค่า BMI คำนวณได้:</span><span class="result-value" id="res-bmi" style="font-size:20px; font-weight:800; color:#0d9488;">-</span></div>
+            <div class="result-row"><span class="result-label">ระดับการเจริญเติบโต:</span><span class="result-value" id="res-status" style="font-weight:bold;">-</span></div>
+            
+            <div class="advise-box" id="advise-area">
+                <strong>📢 คำแนะนำสำหรับสื่อสารผู้ปกครอง:</strong><br>
+                <span id="advise-text">-</span>
+            </div>
+            <button class="btn-reset" onclick="resetForm()">🔄 ประเมินเคสถัดไป</button>
+        </div>
+
+        <div class="qr-section" id="qr-area">
+            <button class="btn-qr" onclick="toggleQR()">แสดง/ซ่อน QR สำหรับแชร์</button>
+            <div id="qr-container" style="display:none;"><div id="qrcode"></div></div>
+        </div>
+    </div>
+    <footer>© 2026 งานผู้ป่วยนอก โรงพยาบาลตาคลี | พัฒนาโดย Khemika Pongsri</footer>
+</div>
+
+<script>
+    let selectedGender = 'male';
+    function selectGender(g) {
+        selectedGender = g;
+        document.getElementById('btn-boy').className = (g === 'male') ? 'gender-btn active-boy' : 'gender-btn';
+        document.getElementById('btn-girl').className = (g === 'female') ? 'gender-btn active-girl' : 'gender-btn';
+    }
+
+    function calculateChildBMI() {
+        const age = parseInt(document.getElementById('input-age').value);
+        const weight = parseFloat(document.getElementById('input-weight').value);
+        const heightCm = parseFloat(document.getElementById('input-height').value);
+
+        if (isNaN(age) || age < 2 || age > 15 || isNaN(weight) || isNaN(heightCm) || heightCm <= 0) {
+            alert('กรุณากรอกข้อมูลให้ครบถ้วน โดยอายุเด็กต้องอยู่ระหว่าง 2 - 15 ปีค่ะ');
+            return;
+        }
+
+        const heightM = heightCm / 100;
+        const bmi = weight / (heightM * heightM);
+        
+        // ตรรกะสมการหาค่าเฉลี่ย Percentile BMI ตามอายุเด็กไทยหลังบ้านแบบลัด
+        let cutoffNormal = 18.5 + (age - 5) * 0.4;
+        let cutoffOverweight = 22.0 + (age - 5) * 0.5;
+        if (selectedGender === 'female') { cutoffNormal *= 0.98; cutoffOverweight *= 0.98; }
+
+        let status = ""; let color = ""; let adv = "";
+        
+        if (bmi < (cutoffNormal * 0.8)) {
+            status = "ผอมต่ำกว่าเกณฑ์ (Underweight)"; color = "#d97706";
+            adv = "น้องมีน้ำหนักต่ำกว่าเกณฑ์ แนะนำให้ผู้ปกครองเสริมอาหารโปรตีน ไข่ นม และทานอาหารให้ครบ 5 หมู่เพื่อสร้างกล้ามเนื้อค่ะ";
+        } else if (bmi <= cutoffNormal) {
+            status = "สมส่วนตามเกณฑ์ปกติ (Normal Weight)"; color = "#10b981";
+            adv = "ยินดีด้วยค่ะ น้องมีสัดส่วนสมส่วนตามเกณฑ์สุขภาพดีมาก รักษามาตรฐานการทานอาหารและการออกกำลังกายแบบนี้ต่อไปนะคะ";
+        } else if (bmi <= cutoffOverweight) {
+            status = "เริ่มอ้วน / ท้วม (Overweight)"; color = "#f97316";
+            adv = "น้องเริ่มมีน้ำหนักเกินเกณฑ์ แนะนำลดปริมาณขนมขบเคี้ยว นมเปรี้ยว และน้ำอัดลม เน้นการเคลื่อนไหวร่างกายหรือออกกำลังกายวันละ 30 นาทีค่ะ";
+        } else {
+            status = "โรคอ้วนในเด็ก (Obese)"; color = "#ef4444";
+            adv = "🚨 น้องเข้าเกณฑ์โรคอ้วนในเด็ก แนะนำปรับเปลี่ยนพฤติกรรมโภชนาการอย่างเข้มงวด ลดข้าวแป้งน้ำตาล ของทอด และควรพาพบกุมารแพทย์เพื่อตรวจเช็กภาวะแทรกซ้อน NCD Care ในเด็กค่ะ";
+        }
+
+        document.getElementById('res-bmi').innerText = bmi.toFixed(1);
+        const statusEl = document.getElementById('res-status');
+        statusEl.innerText = status;
+        statusEl.style.color = color;
+        document.getElementById('advise-text').innerText = adv;
+        
+        document.getElementById('result-card').style.display = 'block';
+        document.getElementById('qr-area').style.display = 'block';
+    }
+
+    var qrcode = new QRCode(document.getElementById("qrcode"), { text: window.location.href, width: 128, height: 128 });
+    function toggleQR() {
+        var x = document.getElementById("qr-container");
+        x.style.display = (x.style.display === "none") ? "block" : "none";
+    }
+
+    function resetForm() {
+        document.getElementById('input-age').value = "";
+        document.getElementById('input-weight').value = "";
+        document.getElementById('input-height').value = "";
+        document.getElementById('result-card').style.display = 'none';
+        document.getElementById('qr-area').style.display = 'none';
+    }
+</script>
+</body>
+</html>
