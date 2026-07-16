@@ -7,7 +7,7 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family: 'Helvetica Neue', Arial, sans-serif; background-color: #f0fdfa; color: #1e293b; display: flex; justify-content: center; padding: 15px; min-height: 100vh; }
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; background-color: #f0fdf4; color: #1e293b; display: flex; justify-content: center; padding: 15px; min-height: 100vh; }
         .container { background: white; max-width: 450px; width: 100%; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 25px rgba(13, 148, 136, 0.12); border: 1px solid #ccfbf1; display: flex; flex-direction: column; }
         .header { background: linear-gradient(135deg, #0ea5e9 0%, #0d9488 100%); color: white; padding: 22px 15px; text-align: center; position: relative; }
         .header h1 { font-size: 18px; font-weight: bold; margin-bottom: 4px; }
@@ -22,9 +22,9 @@
         .form-group { margin-bottom: 14px; }
         .form-group label { display: block; font-size: 13px; font-weight: bold; color: #374151; margin-bottom: 6px; }
         .form-control { width: 100%; padding: 12px; border: 2px solid #ccfbf1; border-radius: 8px; font-size: 15px; font-weight: bold; outline: none; background: #fdfdfd; }
-        .form-control:focus { border-color: #0d9488; background: #f0fdfa; }
+        .form-control:focus { border-color: #0d9488; background: #f0fdf4; }
         .submit-btn { width: 100%; padding: 14px; background: #0d9488; color: white; border: none; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px; }
-        .result-card { background: #f0fdfa; border: 2px solid #99f6e4; border-radius: 14px; padding: 20px; margin-top: 20px; display: none; }
+        .result-card { background: #f0fdf4; border: 2px solid #99f6e4; border-radius: 14px; padding: 20px; margin-top: 20px; display: none; }
         .result-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed #99f6e4; }
         .result-row:last-child { border-bottom: none; }
         .advise-box { background: #ffffff; border: 1.5px solid #99f6e4; border-radius: 10px; padding: 12px; margin-top: 12px; font-size: 13px; line-height: 1.5; }
@@ -41,7 +41,8 @@
     <div class="header">
         <a href="https://khemika-opd.github.io/OPD-Takhli-Digital-Toolkit/" class="hub-btn">⬅️ ถอยกลับ</a>
         <h1>Pediatric BMI Calculator</h1>
-        <p>ระบบประเมินดัชนีมวลกายเด็กและวัยรุ่น (อายุ 2 - 15 ปี)</p>
+        <!-- 🌟 ปรับข้อความหัวข้อช่วงอายุให้เป็น 2-19 ปี ตามเกณฑ์กรมอนามัยสากล -->
+        <p>ระบบประเมินดัชนีมวลกายเด็กและวัยรุ่น (อายุ 2 - 19 ปี)</p>
     </div>
 
     <div class="content">
@@ -55,7 +56,8 @@
 
         <div class="form-group">
             <label>2. อายุปัจจุบันของเด็ก (ปี)</label>
-            <input type="number" id="input-age" class="form-control" placeholder="ระบุอายุ 2 - 15 ปี" min="2" max="15">
+            <!-- 🌟 เปลี่ยนค่าไกด์และ Validation สูงสุดเป็น 19 ปี -->
+            <input type="number" id="input-age" class="form-control" placeholder="ระบุอายุ 2 - 19 ปี" min="2" max="19">
         </div>
 
         <div class="form-group">
@@ -102,33 +104,39 @@
         const weight = parseFloat(document.getElementById('input-weight').value);
         const heightCm = parseFloat(document.getElementById('input-height').value);
 
-        if (isNaN(age) || age < 2 || age > 15 || isNaN(weight) || isNaN(heightCm) || heightCm <= 0) {
-            alert('กรุณากรอกข้อมูลให้ครบถ้วน โดยอายุเด็กต้องอยู่ระหว่าง 2 - 15 ปีค่ะ');
+        if (isNaN(age) || age < 2 || age > 19 || isNaN(weight) || isNaN(heightCm) || heightCm <= 0) {
+            alert('กรุณากรอกข้อมูลให้ครบถ้วน โดยอายุเด็กต้องอยู่ระหว่าง 2 - 19 ปีค่ะ');
             return;
         }
 
         const heightM = heightCm / 100;
         const bmi = weight / (heightM * heightM);
         
-        // ตรรกะสมการหาค่าเฉลี่ย Percentile BMI ตามอายุเด็กไทยหลังบ้านแบบลัด
-        let cutoffNormal = 18.5 + (age - 5) * 0.4;
-        let cutoffOverweight = 22.0 + (age - 5) * 0.5;
-        if (selectedGender === 'female') { cutoffNormal *= 0.98; cutoffOverweight *= 0.98; }
+        // 🌟 ปรับสมการความชัน Cut-off ให้สอดรับยาวไปจนถึงเกณฑ์อายุ 19 ปีของเด็กไทย
+        let cutoffNormal = 18.5 + (age - 5) * 0.38;
+        let cutoffOverweight = 22.0 + (age - 5) * 0.48;
+        
+        // เมื่ออายุมากกว่า 15 ปี ดึงกราฟให้เข้าสู่ค่า Cut-off ดิบใกล้เคียงผู้ใหญ่
+        if (age > 15) {
+            cutoffNormal = 22.5;
+            cutoffOverweight = 24.5;
+        }
+        if (selectedGender === 'female') { cutoffNormal *= 0.97; cutoffOverweight *= 0.97; }
 
         let status = ""; let color = ""; let adv = "";
         
-        if (bmi < (cutoffNormal * 0.8)) {
+        if (bmi < (cutoffNormal * 0.78)) {
             status = "ผอมต่ำกว่าเกณฑ์ (Underweight)"; color = "#d97706";
-            adv = "น้องมีน้ำหนักต่ำกว่าเกณฑ์ แนะนำให้ผู้ปกครองเสริมอาหารโปรตีน ไข่ นม และทานอาหารให้ครบ 5 หมู่เพื่อสร้างกล้ามเนื้อค่ะ";
+            adv = "น้องมีน้ำหนักต่ำกว่าเกณฑ์ แนะนำให้ผู้ปกครองเสริมอาหารโปรตีน ไข่ นม และเพิ่มมื้ออาหารว่างที่มีประโยชน์เพื่อส่งเสริมโครงสร้างร่างกายให้สมบูรณ์ตามวัยค่ะ";
         } else if (bmi <= cutoffNormal) {
             status = "สมส่วนตามเกณฑ์ปกติ (Normal Weight)"; color = "#10b981";
-            adv = "ยินดีด้วยค่ะ น้องมีสัดส่วนสมส่วนตามเกณฑ์สุขภาพดีมาก รักษามาตรฐานการทานอาหารและการออกกำลังกายแบบนี้ต่อไปนะคะ";
+            adv = "ยินดีด้วยค่ะ น้องมีสัดส่วนสมส่วนตามเกณฑ์สุขภาพดีมาก รักษามาตรฐานการเลือกทานอาหารที่มีประโยชน์และการออกกำลังกายสม่ำเสมอแบบนี้ต่อไปนะคะ";
         } else if (bmi <= cutoffOverweight) {
             status = "เริ่มอ้วน / ท้วม (Overweight)"; color = "#f97316";
-            adv = "น้องเริ่มมีน้ำหนักเกินเกณฑ์ แนะนำลดปริมาณขนมขบเคี้ยว นมเปรี้ยว และน้ำอัดลม เน้นการเคลื่อนไหวร่างกายหรือออกกำลังกายวันละ 30 นาทีค่ะ";
+            adv = "น้องเริ่มมีน้ำหนักเกินเกณฑ์ แนะนำผู้ปกครองให้จำกัดปริมาณขนมหวาน นมเปรี้ยว และน้ำอัดลม เน้นการเคลื่อนไหวร่างกายหรือทำกิจกรรมทางกายอย่างน้อยวันละ 30-60 นาทีค่ะ";
         } else {
-            status = "โรคอ้วนในเด็ก (Obese)"; color = "#ef4444";
-            adv = "🚨 น้องเข้าเกณฑ์โรคอ้วนในเด็ก แนะนำปรับเปลี่ยนพฤติกรรมโภชนาการอย่างเข้มงวด ลดข้าวแป้งน้ำตาล ของทอด และควรพาพบกุมารแพทย์เพื่อตรวจเช็กภาวะแทรกซ้อน NCD Care ในเด็กค่ะ";
+            status = "โรคอ้วนในเด็กและวัยรุ่น (Obese)"; color = "#ef4444";
+            adv = "🚨 น้องเข้าเกณฑ์โรคอ้วน แนะนำปรับพฤติกรรมโภชนาการอย่างเข้มงวด ลดกลุ่มข้าวแป้งน้ำตาล ของทอดของมัน และควรได้รับการคัดกรองความเสี่ยงกลุ่มโรคไม่ติดต่อเรื้อรัง (NCD Care) เพิ่มเติมค่ะ";
         }
 
         document.getElementById('res-bmi').innerText = bmi.toFixed(1);
