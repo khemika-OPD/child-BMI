@@ -9,29 +9,46 @@
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         body { font-family: 'Helvetica Neue', Arial, sans-serif; background-color: #f0fdf4; color: #1e293b; display: flex; justify-content: center; padding: 15px; min-height: 100vh; }
         .container { background: white; max-width: 450px; width: 100%; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 25px rgba(13, 148, 136, 0.12); border: 1px solid #ccfbf1; display: flex; flex-direction: column; }
+        
         .header { background: linear-gradient(135deg, #0ea5e9 0%, #0d9488 100%); color: white; padding: 22px 15px; text-align: center; position: relative; }
         .header h1 { font-size: 18px; font-weight: bold; margin-bottom: 4px; }
         .header p { opacity: 0.95; font-size: 12px; color: #ccfbf1; }
-        .hub-btn { position: absolute; top: 15px; left: 15px; background: rgba(255, 255, 255, 0.2); color: white; text-decoration: none; font-size: 11px; padding: 5px 10px; border-radius: 6px; font-weight: bold; border: 1px solid rgba(255, 255, 255, 0.3); }
+        
+        .hub-btn { position: absolute; top: 15px; left: 15px; background: rgba(255, 255, 255, 0.2); color: white; text-decoration: none; font-size: 11px; padding: 5px 10px; border-radius: 6px; font-weight: bold; border: 1px solid rgba(255, 255, 255, 0.3); transition: 0.2s; }
+        .hub-btn:hover { background: rgba(255, 255, 255, 0.35); }
+
         .content { padding: 20px; flex-grow: 1; }
-        .section-title { font-size: 15px; font-weight: bold; color: #115e59; margin-bottom: 15px; text-align: center; }
+        .section-title { font-size: 15px; font-weight: bold; color: #115e59; margin-bottom: 18px; text-align: center; }
+        
         .gender-container { display: flex; gap: 10px; margin-bottom: 16px; }
-        .gender-btn { flex: 1; padding: 12px; border: 2px solid #e2e8f0; border-radius: 12px; background: white; cursor: pointer; font-weight: bold; font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 6px; color: #4b5563; }
+        .gender-btn { flex: 1; padding: 12px; border: 2px solid #e2e8f0; border-radius: 12px; background: white; cursor: pointer; font-weight: bold; font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 6px; color: #4b5563; transition: 0.15s; }
         .gender-btn.active-boy { border-color: #0ea5e9; background: #f0f9ff; color: #0369a1; }
         .gender-btn.active-girl { border-color: #ec4899; background: #fdf2f8; color: #9d174d; }
+        
+        .age-row { display: flex; gap: 12px; margin-bottom: 14px; }
+        .age-col { flex: 1; }
+        
         .form-group { margin-bottom: 14px; }
         .form-group label { display: block; font-size: 13px; font-weight: bold; color: #374151; margin-bottom: 6px; }
         .form-control { width: 100%; padding: 12px; border: 2px solid #ccfbf1; border-radius: 8px; font-size: 15px; font-weight: bold; outline: none; background: #fdfdfd; }
         .form-control:focus { border-color: #0d9488; background: #f0fdf4; }
-        .submit-btn { width: 100%; padding: 14px; background: #0d9488; color: white; border: none; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+        
+        .submit-btn { width: 100%; padding: 14px; background: #0d9488; color: white; border: none; border-radius: 10px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px; transition: 0.2s; }
+        .submit-btn:hover { background: #115e59; }
+
         .result-card { background: #f0fdf4; border: 2px solid #99f6e4; border-radius: 14px; padding: 20px; margin-top: 20px; display: none; }
         .result-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed #99f6e4; }
         .result-row:last-child { border-bottom: none; }
-        .advise-box { background: #ffffff; border: 1.5px solid #99f6e4; border-radius: 10px; padding: 12px; margin-top: 12px; font-size: 13px; line-height: 1.5; }
+        .result-label { font-size: 13px; font-weight: bold; color: #115e59; }
+        .result-value { font-size: 15px; font-weight: 800; color: #0d9488; }
+
+        .advise-box { background: #ffffff; border: 1.5px solid #99f6e4; border-radius: 10px; padding: 12px; margin-top: 12px; font-size: 13px; line-height: 1.5; color: #1e293b; }
         .btn-reset { width: 100%; padding: 12px; background: #64748b; color: white; border: none; border-radius: 8px; margin-top: 15px; cursor: pointer; font-size: 14px; font-weight: bold; }
+        
         .qr-section { text-align: center; padding: 15px 10px 5px 10px; border-top: 1px dashed #99f6e4; margin-top: 20px; display: none; }
         .btn-qr { background: #e6fcf5; color: #115e59; padding: 10px 18px; border-radius: 20px; font-size: 14px; border: 1px solid #99f6e4; width: 100%; font-weight: bold; }
         #qrcode { display: flex; justify-content: center; margin-top: 15px; padding: 10px; background: #ffffff; border-radius: 10px; }
+        
         footer { background: #1e293b; color: #cbd5e1; text-align: center; padding: 12px; font-size: 11px; }
     </style>
 </head>
@@ -41,43 +58,62 @@
     <div class="header">
         <a href="https://khemika-opd.github.io/OPD-Takhli-Digital-Toolkit/" class="hub-btn">⬅️ ถอยกลับ</a>
         <h1>Pediatric BMI Calculator</h1>
-        <!-- 🌟 ปรับข้อความหัวข้อช่วงอายุให้เป็น 2-19 ปี ตามเกณฑ์กรมอนามัยสากล -->
         <p>ระบบประเมินดัชนีมวลกายเด็กและวัยรุ่น (อายุ 2 - 19 ปี)</p>
     </div>
 
     <div class="content">
-        <div class="section-title">กรอกสัดส่วนเพื่อคำนวณ BMI-for-Age</div>
+        <div class="section-title">กรอกข้อมูลเพื่อคำนวณ BMI-for-Age</div>
         
-        <label class="form-group label">1. เพศของเด็ก</label>
+        <!-- 1. ส่วนเลือกเพศ -->
+        <label style="display: block; font-size: 13px; font-weight: bold; color: #374151; margin-bottom: 6px;">1. เพศของเด็ก</label>
         <div class="gender-container">
-            <button type="button" id="btn-boy" class="gender-btn active-boy" onclick="selectGender('male')"> Boy เพศชาย</button>
-            <button type="button" id="btn-girl" class="gender-btn" onclick="selectGender('female')"> Girl เพศหญิง</button>
+            <button type="button" id="btn-boy" class="gender-btn active-boy" onclick="selectGender('male')">👦 Boy เพศชาย</button>
+            <button type="button" id="btn-girl" class="gender-btn" onclick="selectGender('female')">👧 Girl เพศหญิง</button>
+        </div>
+
+        <!-- 2. ส่วนกรอกอายุคู่แยก ปี และ เดือน ถอดแบบจากระบบสากล -->
+        <label style="display: block; font-size: 13px; font-weight: bold; color: #374151; margin-bottom: 6px;">2. อายุปัจจุบันของเด็ก</label>
+        <div class="age-row">
+            <div class="age-col">
+                <span style="font-size: 11px; font-weight: bold; color: #64748b; display: block; margin-bottom: 4px;">📅 ปี</span>
+                <input type="number" id="input-age-years" class="form-control" placeholder="ปี (2-19)" min="2" max="19">
+            </div>
+            <div class="age-col">
+                <span style="font-size: 11px; font-weight: bold; color: #64748b; display: block; margin-bottom: 4px;">🌙 เดือน</span>
+                <input type="number" id="input-age-months" class="form-control" placeholder="เดือน (0-11)" min="0" max="11" value="0">
+            </div>
+        </div>
+
+        <!-- 3. ส่วนกรอกน้ำหนัก / ส่วนสูง -->
+        <div class="form-group">
+            <label>3. น้ำหนักตัวจริง ณ วันนี้ (กิโลกรัม)</label>
+            <input type="number" id="input-weight" class="form-control" placeholder="ตัวอย่าง: 24.5" step="0.1">
         </div>
 
         <div class="form-group">
-            <label>2. อายุปัจจุบันของเด็ก (ปี)</label>
-            <!-- 🌟 เปลี่ยนค่าไกด์และ Validation สูงสุดเป็น 19 ปี -->
-            <input type="number" id="input-age" class="form-control" placeholder="ระบุอายุ 2 - 19 ปี" min="2" max="19">
-        </div>
-
-        <div class="form-group">
-            <label>3. น้ำหนักตัวจริง (กิโลกรัม)</label>
-            <input type="number" id="input-weight" class="form-control" placeholder="เช่น 24.5" step="0.1">
-        </div>
-
-        <div class="form-group">
-            <label>4. ส่วนสูงจริง (เซนติเมตร)</label>
-            <input type="number" id="input-height" class="form-control" placeholder="เช่น 120" step="0.1">
+            <label>4. ส่วนสูงจริง ณ วันนี้ (เซนติเมตร)</label>
+            <input type="number" id="input-height" class="form-control" placeholder="ตัวอย่าง: 120" step="0.1">
         </div>
 
         <button class="submit-btn" onclick="calculateChildBMI()">🧬 ประมวลผลดัชนีมวลกาย</button>
 
+        <!-- หน้าต่างแชร์การ์ดสรุปผลลัพธ์ -->
         <div id="result-card" class="result-card">
-            <div class="result-row"><span class="result-label">ค่า BMI คำนวณได้:</span><span class="result-value" id="res-bmi" style="font-size:20px; font-weight:800; color:#0d9488;">-</span></div>
-            <div class="result-row"><span class="result-label">ระดับการเจริญเติบโต:</span><span class="result-value" id="res-status" style="font-weight:bold;">-</span></div>
+            <div class="result-row">
+                <span class="result-label">👫 กลุ่มเป้าหมายที่ประเมิน:</span>
+                <span class="result-value" id="res-identity" style="color:#0369a1;">-</span>
+            </div>
+            <div class="result-row">
+                <span class="result-label">🧮 ค่า BMI คำนวณได้:</span>
+                <span class="result-value" id="res-bmi" style="font-size:18px; font-weight:800; color:#0d9488;">-</span>
+            </div>
+            <div class="result-row">
+                <span class="result-label">📊 ระดับภาวะโภชนาการ:</span>
+                <span class="result-value" id="res-status" style="font-weight:bold;">-</span>
+            </div>
             
             <div class="advise-box" id="advise-area">
-                <strong>📢 คำแนะนำสำหรับสื่อสารผู้ปกครอง:</strong><br>
+                <strong>📢 ข้อแนะนำสำหรับคุยกับผู้ปกครอง:</strong><br>
                 <span id="advise-text">-</span>
             </div>
             <button class="btn-reset" onclick="resetForm()">🔄 ประเมินเคสถัดไป</button>
@@ -100,24 +136,25 @@
     }
 
     function calculateChildBMI() {
-        const age = parseInt(document.getElementById('input-age').value);
+        const ageY = parseInt(document.getElementById('input-age-years').value);
+        const ageM = parseInt(document.getElementById('input-age-months').value) || 0;
         const weight = parseFloat(document.getElementById('input-weight').value);
         const heightCm = parseFloat(document.getElementById('input-height').value);
 
-        if (isNaN(age) || age < 2 || age > 19 || isNaN(weight) || isNaN(heightCm) || heightCm <= 0) {
-            alert('กรุณากรอกข้อมูลให้ครบถ้วน โดยอายุเด็กต้องอยู่ระหว่าง 2 - 19 ปีค่ะ');
+        if (isNaN(ageY) || ageY < 2 || ageY > 19 || ageM < 0 || ageM > 11 || isNaN(weight) || isNaN(heightCm) || heightCm <= 0) {
+            alert('กรุณากรอกข้อมูลให้ถูกต้อง โดยระบุอายุเด็กระหว่าง 2 - 19 ปี และเดือน 0 - 11 เดือนค่ะ');
             return;
         }
 
+        const totalAge = ageY + (ageM / 12);
         const heightM = heightCm / 100;
         const bmi = weight / (heightM * heightM);
         
-        // 🌟 ปรับสมการความชัน Cut-off ให้สอดรับยาวไปจนถึงเกณฑ์อายุ 19 ปีของเด็กไทย
-        let cutoffNormal = 18.5 + (age - 5) * 0.38;
-        let cutoffOverweight = 22.0 + (age - 5) * 0.48;
+        // ตรรกะสมการสร้างเส้นจำลอง Percentile ดัชนีมวลกายเด็กไทย
+        let cutoffNormal = 18.5 + (totalAge - 5) * 0.38;
+        let cutoffOverweight = 22.0 + (totalAge - 5) * 0.48;
         
-        // เมื่ออายุมากกว่า 15 ปี ดึงกราฟให้เข้าสู่ค่า Cut-off ดิบใกล้เคียงผู้ใหญ่
-        if (age > 15) {
+        if (totalAge > 15) {
             cutoffNormal = 22.5;
             cutoffOverweight = 24.5;
         }
@@ -127,19 +164,22 @@
         
         if (bmi < (cutoffNormal * 0.78)) {
             status = "ผอมต่ำกว่าเกณฑ์ (Underweight)"; color = "#d97706";
-            adv = "น้องมีน้ำหนักต่ำกว่าเกณฑ์ แนะนำให้ผู้ปกครองเสริมอาหารโปรตีน ไข่ นม และเพิ่มมื้ออาหารว่างที่มีประโยชน์เพื่อส่งเสริมโครงสร้างร่างกายให้สมบูรณ์ตามวัยค่ะ";
+            adv = "น้องมีน้ำหนักต่ำกว่าเกณฑ์เฉลี่ย แนะนำให้ผู้ปกครองเสริมอาหารโปรตีน ไข่ นม และเพิ่มมื้อว่างที่มีประโยชน์เพื่อช่วยเพิ่มการเจริญเติบโตให้สมบูรณ์สมวัยค่ะ";
         } else if (bmi <= cutoffNormal) {
             status = "สมส่วนตามเกณฑ์ปกติ (Normal Weight)"; color = "#10b981";
-            adv = "ยินดีด้วยค่ะ น้องมีสัดส่วนสมส่วนตามเกณฑ์สุขภาพดีมาก รักษามาตรฐานการเลือกทานอาหารที่มีประโยชน์และการออกกำลังกายสม่ำเสมอแบบนี้ต่อไปนะคะ";
+            adv = "ยินดีด้วยค่ะ น้องมีสัดส่วนสมส่วนตามเกณฑ์ปกติและสุขภาพดีมาก แนะนำคงมาตรฐานการเลือกรับประทานอาหารที่มีประโยชน์และการออกกำลังกายสม่ำเสมอต่อไปนะคะ";
         } else if (bmi <= cutoffOverweight) {
             status = "เริ่มอ้วน / ท้วม (Overweight)"; color = "#f97316";
-            adv = "น้องเริ่มมีน้ำหนักเกินเกณฑ์ แนะนำผู้ปกครองให้จำกัดปริมาณขนมหวาน นมเปรี้ยว และน้ำอัดลม เน้นการเคลื่อนไหวร่างกายหรือทำกิจกรรมทางกายอย่างน้อยวันละ 30-60 นาทีค่ะ";
+            adv = "น้องเริ่มมีน้ำหนักเกินเกณฑ์ แนะนำผู้ปกครองจำกัดการทานขนมถุง ขนมหวาน นมเปรี้ยว และน้ำอัดลม แล้วเปลี่ยนมาเน้นกิจกรรมทางกายหรือออกกำลังกายอย่างน้อยวันละ 30 นาทีค่ะ";
         } else {
             status = "โรคอ้วนในเด็กและวัยรุ่น (Obese)"; color = "#ef4444";
-            adv = "🚨 น้องเข้าเกณฑ์โรคอ้วน แนะนำปรับพฤติกรรมโภชนาการอย่างเข้มงวด ลดกลุ่มข้าวแป้งน้ำตาล ของทอดของมัน และควรได้รับการคัดกรองความเสี่ยงกลุ่มโรคไม่ติดต่อเรื้อรัง (NCD Care) เพิ่มเติมค่ะ";
+            adv = "🚨 น้องเข้าเกณฑ์โรคอ้วนในเด็ก แนะนำปรับพฤติกรรมโภชนาการอย่างเข้มงวด ลดกลุ่มข้าวแป้งน้ำตาล ของทอดของมัน และควรได้รับการคัดกรองตรวจสุขภาพเพื่อป้องกันภาวะแทรกซ้อน NCD Care ในเด็กเพิ่มเติมค่ะ";
         }
 
+        const genderText = (selectedGender === 'male') ? 'เด็กชาย' : 'เด็กหญิง';
+        document.getElementById('res-identity').innerText = `${genderText} (${ageY} ปี ${ageM} เดือน)`;
         document.getElementById('res-bmi').innerText = bmi.toFixed(1);
+        
         const statusEl = document.getElementById('res-status');
         statusEl.innerText = status;
         statusEl.style.color = color;
@@ -156,11 +196,14 @@
     }
 
     function resetForm() {
-        document.getElementById('input-age').value = "";
+        document.getElementById('input-age-years').value = "";
+        document.getElementById('input-age-months').value = "0";
         document.getElementById('input-weight').value = "";
         document.getElementById('input-height').value = "";
         document.getElementById('result-card').style.display = 'none';
         document.getElementById('qr-area').style.display = 'none';
+        document.getElementById('qr-container').style.display = 'none';
+        selectGender('male');
     }
 </script>
 </body>
